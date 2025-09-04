@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom CSS for the app */
+.wavesurfer-cursor::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  left: -1px;
+  box-shadow: 0 0 8px #ff2bd6, 0 0 16px #ffea00;
+  background: linear-gradient(#ffea00, #ff2bd6);
+}
+
+/* Upload dropzone styles */
+.upload-dropzone {
+  @apply border-2 border-dashed border-primary/30 bg-base-200/50 rounded-lg p-8 text-center transition-all duration-200;
+}
+
+.upload-dropzone.dragover {
+  @apply border-primary bg-primary/10;
+}
+
+/* Progress steps */
+.step-active {
+  @apply text-primary;
+}
+
+.step-completed {
+  @apply text-success;
+}
+
+/* Transcript highlighting */
+.transcript-segment:hover {
+  @apply bg-primary/10;
+}
+
+.transcript-segment.playing {
+  @apply bg-primary/20;
+}

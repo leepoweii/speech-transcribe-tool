@@ -1,0 +1,50 @@
+{
+  "name": "speech-transcribe-tool",
+  "services": [
+    {
+      "name": "backend",
+      "source": {
+        "type": "git",
+        "url": "https://github.com/USERNAME/speech-transcribe-tool",
+        "branch": "main"
+      },
+      "template": "python",
+      "buildCommand": "uv sync && uv run alembic upgrade head",
+      "startCommand": "uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT",
+      "env": {
+        "FLASK_ENV": "production",
+        "FLASK_DEBUG": "False",
+        "PORT": "8000",
+        "USE_DATABASE_STORAGE": "true"
+      },
+      "ports": [
+        {
+          "id": "main",
+          "port": 8000,
+          "type": "HTTP"
+        }
+      ],
+      "volumes": [
+        {
+          "id": "temp_audio",
+          "dir": "/tmp/audio"
+        }
+      ]
+    },
+    {
+      "name": "postgres",
+      "template": "postgresql",
+      "env": {
+        "POSTGRES_DB": "zeabur",
+        "POSTGRES_USER": "root"
+      }
+    }
+  ],
+  "networking": [
+    {
+      "source": "backend",
+      "target": "postgres",
+      "port": 5432
+    }
+  ]
+}
